@@ -1,13 +1,12 @@
-import { useEffect, useRef } from "react";
-import { installCursors } from "./lg/cursors";
-import { mount } from "./legacy/app.js";
+/**
+ * Entry point. The original "لُغتي" application is kept as-is (all content and features),
+ * with targeted patches in src/original/bundle.js. It mounts itself on #root.
+ */
+import originalCss from "./original/style.css?raw";
+import additionsCss from "./original/additions.css?raw";
+import "./original/helpers.js";
+import "./original/bundle.js";
 
-export default function App() {
-  const host = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    installCursors();
-    // The original application renders itself into this element (mounted once).
-    mount(host.current!);
-  }, []);
-  return <div id="lg-app" ref={host} />;
-}
+const style = document.createElement("style");
+style.textContent = originalCss + "\n" + additionsCss;
+document.head.appendChild(style);

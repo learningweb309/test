@@ -1,0 +1,50 @@
+/* Arabic translation beneath each English entry */
+.ar-under {
+  display: block;
+  width: 100%;
+  flex-basis: 100%;
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: isolate;
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0.2rem 0 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+p.ar-under { margin: 0; }
+.answer .ar-under, .order-item .ar-under { font-size: 0.88rem; font-weight: 500; }
+.template > .ar-under {
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed var(--line);
+}
+.ar-auto {
+  white-space: normal;
+  margin: 0.45rem 0 0.2rem;
+  padding: 0.55rem 0.9rem;
+  border-right: 3px solid var(--accent-soft);
+}
+.ar-note { display: block; font-size: 0.72rem; font-weight: 700; opacity: 0.75; }
+
+.en-line { display: block; text-align: right; }
+.en-ar { display: inline-grid; flex: 1; min-width: 0; gap: 0.1rem; }
+.en-ar .tag { justify-self: start; }
+.lg-bank .en-ar, .row > .en-ar { flex: 0 1 auto; }
+
+/* lesson word / verb rows: English, Arabic beneath, speaker on the side */
+.term { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.8rem; row-gap: 0; }
+.term > b { grid-column: 1; grid-row: 1; text-align: right; }
+.term > span { grid-column: 1; grid-row: 2; direction: rtl; text-align: right; color: var(--muted); }
+.term > button { grid-column: 2; grid-row: 1 / span 2; }
+
+.week-item > span:first-child { min-width: 0; }
+.lg-say > .ar-under { order: 3; }
+.note > span { min-width: 0; }
+
+/* English title with its Arabic directly beneath, both on the same edge */
+.en-title { display: block; text-align: right; }
+.answer[style*="ltr"] .ar-under { text-align: left; }
