@@ -12798,9 +12798,9 @@ ${c} :is(.cur-dot,.cur-ring) { display: none !important; }`;
     ));
 }
 const Vf = {
-    slow: { device: 0.72, audio: 1, slowVoice: !0 },
+    slow: { device: 0.65, audio: 1, slowVoice: !0 },
     normal: { device: 1, audio: 1, slowVoice: !1 },
-    fast: { device: 1.2, audio: 1.15, slowVoice: !1 },
+    fast: { device: 1.3, audio: 1.25, slowVoice: !1 },
   },
   lb = /[\p{L}\p{M}\p{N}]+(?:['’][\p{L}\p{M}\p{N}]+)*/gu,
   Fp = (l) =>
@@ -48846,14 +48846,14 @@ function LgBridge({ comp: l, props: h }) {
     r.jsx("div", { ref: u, className: "lg-bridge" })
   );
 }
+/* Speed scopes: a speed can be attached to an element (e.g. the open lesson / PTE tab) and only the
+   buttons inside it use it. Nothing here ever touches the site-wide setting. */
 const lgScopeSpeed = new WeakMap(),
   lgScopeSubs = new Set(),
-  lgScopeOf = (el) =>
-    el.closest("[data-speed-scope]") ||
-    el.closest(".modal") ||
-    el.closest("article, .card, details, li, tr, section") ||
-    el.parentElement ||
-    document.body,
+  lgSpeedFor = (el) => {
+    for (let n = el; n; n = n.parentElement) if (lgScopeSpeed.has(n)) return lgScopeSpeed.get(n);
+    return null;
+  },
   lgScopeSub = (f) => (lgScopeSubs.add(f), () => lgScopeSubs.delete(f)),
   lgSetScopeSpeed = (el, v) => {
     (v ? lgScopeSpeed.set(el, v) : lgScopeSpeed.delete(el), lgScopeSubs.forEach((f) => f()));
@@ -48874,26 +48874,18 @@ function Te({
   const x = $l(),
     { settings: z } = it(),
     q = H.useId(),
-    [lgEl, setLgEl] = H.useState(null),
-    lgRef = H.useCallback((e) => {
-      e && setLgEl((p) => p || lgScopeOf(e));
-    }, []),
+    lgNode = H.useRef(null),
     lgSp = H.useSyncExternalStore(
       lgScopeSub,
-      () => (lgEl && lgScopeSpeed.get(lgEl)) || null,
+      () => (lgNode.current ? lgSpeedFor(lgNode.current) : null),
       () => null,
     ),
-    lgEff = lgSp || z.speed || "normal",
+    /* turtle / rabbit buttons: play THIS text at that speed, for this click only */
+    lgEff = c || lgSp || z.speed || "normal",
     F = !!c && (k === "turtle" || k === "rabbit"),
     J = H.useSyncExternalStore(Ib, Xf),
-    L =
-      !F &&
-      !!h &&
-      J.sid === h &&
-      (J.playing || J.pending) &&
-      (J.btn ? J.btn === q : !u),
-    ye = () =>
-      F || Hv(l, { accent: u || z.accent, speed: c || lgEff, lang: S }),
+    L = !!h && J.sid === h && (J.playing || J.pending) && (J.btn ? J.btn === q : !u),
+    ye = () => Hv(l, { accent: u || z.accent, speed: lgEff, lang: S }),
     Y =
       m === "round"
         ? `round primary ${L ? "playing" : ""}`
@@ -48903,24 +48895,17 @@ function Te({
   return r.jsxs("button", {
     type: "button",
     className: Y,
-    title: F
-      ? `سرعة النطق: ${Oi[c].name} — لهذا العنصر فقط (لا يشغّل الصوت)`
-      : b || (c ? Oi[c].hint : "استمع للنطق"),
-    "aria-label": F ? `سرعة النطق: ${Oi[c].name}` : b || "استمع للنطق",
-    "aria-pressed": F ? lgSp === c : L,
-    ref: lgRef,
+    title: b || (F ? `نطق ${Oi[c].name}` : c ? Oi[c].hint : "استمع للنطق"),
+    "aria-label": b || (F ? `نطق ${Oi[c].name}` : "استمع للنطق"),
+    "aria-pressed": L,
+    ref: lgNode,
     "data-speed": F ? c : void 0,
     onPointerEnter: ye,
     onFocus: ye,
     onTouchStart: ye,
     onClick: ($) => {
       ($.stopPropagation(),
-        F
-          ? lgSetScopeSpeed(
-              lgEl || lgScopeOf($.currentTarget),
-              lgSp === c ? null : c,
-            )
-          : x(l, { sid: h, accent: u, speed: c || lgEff, lang: S, btn: q }));
+        x(l, { sid: h, accent: u, speed: lgEff, lang: S, btn: q }));
     },
     "data-stop": v,
     children: [
@@ -49282,9 +49267,19 @@ function Fl({ children: l, narrow: h, onClose: u, label: c }) {
     })
   );
 }
+/* Speed bar inside a word / phrase / verb window: applies to THAT window only (never the whole site). */
 function Kp() {
-  const { settings: l, setSetting: h } = it();
+  const { settings: l } = it(),
+    lgBar = H.useRef(null),
+    lgScope = () => lgBar.current?.closest(".modal") || lgBar.current?.parentElement || null,
+    lgCur = H.useSyncExternalStore(
+      lgScopeSub,
+      () => (lgBar.current ? lgSpeedFor(lgScope()) : null),
+      () => null,
+    ),
+    lgVal = lgCur || l.speed || "normal";
   return r.jsxs("div", {
+    ref: lgBar,
     className: "audio-bar",
     role: "group",
     "aria-label": "سرعة النطق",
@@ -49302,9 +49297,13 @@ function Kp() {
           r.jsxs(
             "button",
             {
-              "aria-pressed": l.speed === u,
-              title: Oi[u].hint,
-              onClick: () => h("speed", u),
+              "aria-pressed": lgVal === u,
+              title: Oi[u].hint + " — لهذه النافذة فقط",
+              onClick: (e) => {
+                e.stopPropagation();
+                const sc = lgScope();
+                sc && lgSetScopeSpeed(sc, u);
+              },
               children: [
                 r.jsx(de, {
                   name:
