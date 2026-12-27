@@ -5,6 +5,7 @@
 import originalCss from "./original/style.css?raw";
 import additionsCss from "./original/additions.css?raw";
 import "./original/helpers.js";
+import "./original/extras.jsx";
 import "./original/bundle.js";
 
 const style = document.createElement("style");

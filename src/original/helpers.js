@@ -57,8 +57,8 @@ function score(v, noBoundary) {
   let s = 0;
   if (FEMALE.test(id)) s += 2000;
   if (/natural|neural|premium|enhanced|siri/.test(id)) s += 600;
-  if (v.localService) s += 100;
-  if (/^google/.test(n)) s -= 100;
+  if (v.localService) s += 350;
+  if (/^google/.test(n)) s -= 250;
   if (NOVELTY.test(n)) s -= 3000;
   if (noBoundary?.has(v.name)) s -= 50;
   return s;
