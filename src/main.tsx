@@ -1,2 +1,2 @@
-// نقطة الدخول: تحميل تطبيق «لُغتي» (يُنشئ جذر React بنفسه على العنصر #root)
-import "./App";
+// Lughaty — the whole application lives in ./site.js (React bundle + data).
+import "./site.js";
