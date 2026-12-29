@@ -1,2 +1,3 @@
-// Lughaty — the whole application lives in ./site.js (React bundle + data).
-import "./site.js";
+// Entry point — loads the Loghaty (لُغتي) application bundle.
+// The app mounts itself into <div id="root"> and styles itself (CSS is bundled inside).
+import "./site/app.js";
