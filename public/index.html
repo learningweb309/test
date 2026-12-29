@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F6F5F0" />
+    <meta name="description" content="لُغتي — قاموس عربي–إنجليزي ومساحة تعلّم متكاملة. سجّل الدخول بحساب جوجل لتحفظ مكتبتك وتقدّمك على كل أجهزتك، أو ادخل كزائر." />
+    <title>لُغتي — تسجيل الدخول</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      // نفس منطق الموقع: الوضع الليلي المحفوظ أو وضع النظام (بدون وميض)
+      try {
+        var s = JSON.parse(localStorage.getItem("lughaty-settings") || "null");
+        var dark = s ? !!s.dark : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (dark) document.documentElement.classList.add("dark");
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m && dark) m.setAttribute("content", "#0A1110");
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="css/login.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid"></div>
+    </div>
+
+    <header class="top">
+      <a class="brand" href="index.html" aria-label="لُغتي">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="tb" x1="6" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="#1DB894"/><stop offset=".55" stop-color="#0B6B5D"/><stop offset="1" stop-color="#053B34"/></linearGradient>
+            <linearGradient id="tg" x1="38" y1="12" x2="52" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE7AE"/><stop offset="1" stop-color="#F0A63A"/></linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="19" fill="url(#tb)"/>
+          <path d="M22 17v23c0 3 2 5 5 5h13" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M44.5 15.5a8 8 0 1 0 5.2 13.9 6.4 6.4 0 1 1-5.2-13.9Z" fill="url(#tg)"/>
+        </svg>
+        <span>لُغتي</span>
+      </a>
+      <button class="icon-btn" id="theme" type="button" aria-label="تبديل الوضع الليلي" title="الوضع الليلي / النهاري">
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+      </button>
+    </header>
+
+    <main class="shell">
+      <!-- ===== العرض التعريفي ===== -->
+      <section class="hero" aria-label="عن لُغتي">
+        <div class="floaters" aria-hidden="true">
+          <span class="word w1"><em>Serendipity</em><span>صدفة سعيدة</span></span>
+          <span class="word w2"><em>Fluent</em><span>بطلاقة</span></span>
+          <span class="word w3"><em>Resilient</em><span>مرن</span></span>
+          <span class="word w4"><em>Journey</em><span>رحلة</span></span>
+        </div>
+        <span class="eyebrow rv d1"><i></i> قاموس · نطق · قواعد · PTE</span>
+        <h1 class="rv d2">تعلّم الإنجليزية <span class="grad">بمعناها في سياقها</span></h1>
+        <p class="lead rv d3">قاموس عربي–إنجليزي ومساحة تعلّم متكاملة: النطق المسموع مع تتبّع الكلمات، القواعد، التدريب بالمايك، ومسار PTE Academic.</p>
+        <div class="feats rv d4">
+          <div class="feat"><b>📖</b><div><span>الكلمات والتعبيرات</span><small>المعنى في سياقه</small></div></div>
+          <div class="feat"><b>🎧</b><div><span>نطق مسموع</span><small>مع تتبّع الكلمات</small></div></div>
+          <div class="feat"><b>🎤</b><div><span>تدريب بالمايك</span><small>اعرف مستوى نطقك</small></div></div>
+          <div class="feat"><b>🎓</b><div><span>مركز التعلّم و PTE</span><small>مسار متكامل</small></div></div>
+        </div>
+      </section>
+
+      <!-- ===== بطاقة الدخول ===== -->
+      <section class="card rv d3" id="card" aria-live="polite">
+        <svg class="logo-big" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="lb" x1="6" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="#1DB894"/><stop offset=".55" stop-color="#0B6B5D"/><stop offset="1" stop-color="#053B34"/></linearGradient>
+            <linearGradient id="lg" x1="38" y1="12" x2="52" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE7AE"/><stop offset="1" stop-color="#F0A63A"/></linearGradient>
+          </defs>
+          <rect class="tile" x="2" y="2" width="60" height="60" rx="19" fill="url(#lb)"/>
+          <path class="L" d="M22 17v23c0 3 2 5 5 5h13" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="moon" d="M44.5 15.5a8 8 0 1 0 5.2 13.9 6.4 6.4 0 1 1-5.2-13.9Z" fill="url(#lg)"/>
+        </svg>
+
+        <!-- 1) فحص الحساب -->
+        <div class="view on" id="v-check">
+          <h2>لحظة من فضلك…</h2>
+          <p class="sub">نتحقق من حسابك</p>
+          <div class="prog"><i></i></div>
+        </div>
+
+        <!-- 2) تسجيل الدخول -->
+        <div class="view" id="v-login">
+          <h2>أهلاً بك في لُغتي</h2>
+          <p class="sub">سجّل الدخول بحساب جوجل لتبقى محفوظاتك وتقدّمك وإعداداتك معك على أي جهاز، أو ادخل كزائر وجرّب كل شيء فوراً.</p>
+          <div class="stack">
+            <button class="btn btn-google" id="btn-google" type="button">
+              <svg class="ic" viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+              </svg>
+              <span class="spin" aria-hidden="true"></span>
+              <span id="google-label">المتابعة باستخدام جوجل</span>
+            </button>
+            <div class="or"><span>أو</span></div>
+            <button class="btn btn-guest" id="btn-guest" type="button">👤 المتابعة كزائر</button>
+          </div>
+          <div class="err" id="err" role="alert"></div>
+          <div class="warn" id="warn">⚙️ دخول جوجل غير مُفعّل بعد: ألصق إعدادات Firebase في <b>js/firebase-config.js</b> (الخطوات في <b>SETUP-AR.md</b>). يمكنك الآن الدخول كزائر بشكل عادي.</div>
+          <div class="hint"><b>💡</b><p><strong>الزائر</strong> يستخدم كل الموقع، لكن محفوظاته تبقى على هذا المتصفح فقط. <strong>حساب جوجل</strong> يحفظها في سحابتك وتجدها من أي جهاز.</p></div>
+          <p class="secure">🔒 دخول آمن عبر جوجل — لا نرى كلمة مرورك ولا نحتفظ بها</p>
+        </div>
+
+        <!-- 3) أهلاً بعودتك -->
+        <div class="view" id="v-welcome">
+          <h2 id="w-title">أهلاً بعودتك 👋</h2>
+          <p class="sub" id="w-sub">نجهّز مكتبتك وإعداداتك…</p>
+          <div class="who">
+            <span id="w-avatar"></span>
+            <div><strong id="w-name"></strong><small id="w-mail"></small></div>
+          </div>
+          <div class="prog" id="w-prog"><i></i></div>
+          <p class="stat" id="w-stat">جارٍ تحميل بياناتك من حسابك…</p>
+          <div class="err" id="w-err" role="alert"></div>
+          <div class="stack" style="margin-top:1rem">
+            <button class="btn btn-main" id="btn-continue" type="button" style="display:none">متابعة إلى لُغتي ←</button>
+            <button class="btn btn-text" id="btn-switch" type="button">ليس حسابك؟ تبديل الحساب</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span class="gem" aria-hidden="true">✦</span>صنع بإحسان في المدينة المنورة 2027<span class="gem" aria-hidden="true">✦</span>
+    </footer>
+
+    <noscript><p style="position:relative;z-index:5;text-align:center;padding:1rem">يتطلب الموقع تفعيل JavaScript.</p></noscript>
+    <script type="module" src="js/login.js"></script>
+  </body>
+</html>
