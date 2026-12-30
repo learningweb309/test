@@ -8,12 +8,12 @@
    ملاحظة: هذه القيم عامة (Public) وليست أسراراً، الحماية تتم عبر قواعد Firestore.
    ============================================================ */
 export const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "PASTE_SENDER_ID",
-  appId: "PASTE_APP_ID",
+  apiKey: "AIzaSyDeX0HAqfdj54seUUDif1GFrp6k2KlkQ38",
+  authDomain: "lughaty-b620f.firebaseapp.com",
+  projectId: "lughaty-b620f",
+  storageBucket: "lughaty-b620f.firebasestorage.app",
+  messagingSenderId: "186590284170",
+  appId: "1:186590284170:web:cba4aa585e401750b0a073",
 };
 
 export const isConfigured = () =>
